@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+
+import pyfsda
+
+def main():
+    eng = pyfsda.FsdaEngine.start(
+        "tkmeans",
+        check_version=False
+    )
+
+    try:
+        Y = eng.call("load", "geyser2.txt")
+
+        out = pyfsda.tkmeans(Y, 3, 0.03)
+
+        print("Objective function:")
+        print(out["obj"])
+
+        print("\nCluster sizes:")
+        print(out["siz"])
+
+        print("\nWeights:")
+        print(out["weights"])
+
+    finally:
+        eng.stop()
+
+
+if __name__ == "__main__":
+    main()
