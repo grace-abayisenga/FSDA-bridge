@@ -11,7 +11,7 @@ def main():
     try:
         Y = eng.call("load", "geyser2.txt")
 
-        out = pyfsda.tkmeans(Y, 3, 0.03)
+        out = eng.call("tkmeans", Y, 3, 0.03)
 
         print("Objective function:")
         print(out["obj"])
