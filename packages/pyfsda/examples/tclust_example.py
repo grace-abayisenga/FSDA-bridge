@@ -5,11 +5,10 @@ import pyfsda
 print("Starting MATLAB...")
 
 eng = pyfsda.FsdaEngine.start(
-    "tclust",
-    check_version=False
+    "tclust", check_version=False
 )
 
-eng.call("rng", 1)
+eng.call("rng", 1,nargout=0)
 
 Y = eng.call("load", "geyser2.txt")
 

@@ -1,13 +1,12 @@
-     #!/usr/bin/env python3
+#!/usr/bin/env python3
 
 import pyfsda
 
 eng = pyfsda.FsdaEngine.start(
-    "tkmeans",
-    check_version=False
+    "tkmeans",check_version=False
 )
 
-eng.call("rng", 1)
+eng.call("rng", 1, nargout=0)
 
 Y = eng.call("load", "geyser2.txt")
 
